@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AEROVERSE — Beyond The Sky</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="plane" viewBox="0 0 400 100">
+    <path d="M20 52 Q10 40 14 28 L40 30 L60 48 Z" fill="#cfe3ee"/>
+    <path d="M40 30 L28 8 L48 8 L74 40 Z" fill="#9fc4d6"/>
+    <path d="M30 56 Q30 44 70 44 L330 42 Q372 44 392 54 Q372 66 330 66 L70 66 Q30 66 30 56Z" fill="#eef6fb"/>
+    <path d="M330 42 Q372 44 392 54 L340 54Z" fill="#cfe3ee"/>
+    <path d="M356 47 Q372 48 380 52 L352 52Z" fill="#06223f"/>
+    <path d="M150 62 L240 62 L200 96 L170 96Z" fill="#b5d3e2"/>
+    <rect x="178" y="70" width="46" height="16" rx="8" fill="#8fb4c8"/>
+    <g fill="#06223f" opacity=".55"><circle cx="110" cy="52" r="3"/><circle cx="130" cy="52" r="3"/><circle cx="150" cy="52" r="3"/><circle cx="170" cy="52" r="3"/><circle cx="190" cy="52" r="3"/><circle cx="210" cy="52" r="3"/><circle cx="230" cy="52" r="3"/><circle cx="250" cy="52" r="3"/><circle cx="270" cy="52" r="3"/></g>
+    <rect x="30" y="58" width="360" height="3" fill="#2dd4ff" opacity=".7"/>
+  </symbol>
+</defs></svg>
+
+<canvas id="sky"></canvas>
+<div id="hud">
+  <div class="hud-l"><b>AEROVERSE</b><span id="scene">SCENE 01 · THE TAKEOFF</span></div>
+  <div class="hud-r"><span>ALT <b id="alt">0</b> FT</span><span>SPD <b id="spd">0</b> KT</span>
+  <button id="snd" title="Ambient sound (optional)">♪ SOUND OFF</button></div>
+</div>
+<div id="progress"><i></i></div>
+
+<section id="s1" class="scene hero" data-scene="SCENE 01 · THE TAKEOFF">
+  <div class="hero-photo"><img src="images/hero.webp" alt="Airliner climbing after takeoff"></div>
+  <div class="hero-text">
+    <p class="eyebrow">WELCOME TO AEROVERSE</p>
+    <h1>THE SKY IS<br>NOT THE LIMIT.</h1>
+    <p class="sub">Explore the machines, science, and history that made flight possible.</p>
+    <a href="#s2" class="btn" id="begin">BEGIN YOUR JOURNEY <span>↓</span></a>
+  </div>
+  <div class="scrollhint">SCROLL</div>
+</section>
+
+<section id="s2" class="scene" data-scene="SCENE 02 · THE HISTORY OF FLIGHT">
+  <header class="sh"><p class="eyebrow">SCENE 02</p><h2>From Dreams to Reality</h2><p>Six chapters. Click a chapter or use the arrows. The plane on the line flies along with you.</p></header>
+  <div class="tl">
+    <div class="tl-track"><div class="tl-fill"></div><span class="tl-plane">✈</span></div>
+    <div class="tl-nodes" id="tlNodes"></div>
+    <article class="tl-card" id="tlCard"></article>
+    <div class="tl-ctrl"><button id="tlPrev">←</button><button id="tlNext">→</button></div>
+  </div>
+</section>
+
+<section id="s3" class="scene" data-scene="SCENE 03 · EXPLORE THE AIRCRAFT">
+  <header class="sh"><p class="eyebrow">SCENE 03</p><h2>Discover The Machines</h2><p>Pick a category, then a machine. Figures are approximate, taken from manufacturer and public sources.</p></header>
+  <div class="tabs" id="catTabs"></div>
+  <div class="showcase">
+    <div class="sc-stage"><img id="scPlane" alt="" decoding="async"><div class="sc-name" id="scName"></div></div>
+    <div class="sc-list" id="scList"></div>
+    <div class="sc-info" id="scInfo"></div>
+  </div>
+</section>
+
+<section id="s4" class="scene" data-scene="SCENE 04 · INTERACTIVE EXPERIENCE">
+  <header class="sh"><p class="eyebrow">SCENE 04</p><h2>Explore Every Detail</h2><p>Pick a part of the aircraft and learn what it does.</p></header>
+  <div class="xray">
+    <div class="xr-stage"><img id="xrImg" alt=""><div class="xr-label" id="xrHint"></div><div class="xr-btns" id="xrBtns"></div></div>
+    <article class="xr-card" id="xrCard"></article>
+  </div>
+</section>
+
+<section id="s5" class="scene" data-scene="SCENE 05 · THE SCIENCE OF FLIGHT">
+  <header class="sh"><p class="eyebrow">SCENE 05</p><h2>How Does an Aircraft Fly?</h2><p>Four forces. Move the sliders and watch the balance change. Simplified teaching model, not a flight simulator.</p></header>
+  <div class="sci">
+    <div class="sci-stage">
+      <svg viewBox="0 0 600 340" id="forces">
+        <g id="fp" transform="translate(150,140)"><use href="#plane" width="300" height="75"/></g>
+        <g id="arrLift"><line x1="300" y1="170" x2="300" y2="60" stroke="#2dd4ff" stroke-width="6"/><polygon points="288,70 300,40 312,70" fill="#2dd4ff"/><text x="318" y="60" fill="#2dd4ff">LIFT</text></g>
+        <g id="arrWeight"><line x1="300" y1="190" x2="300" y2="270" stroke="#ffb84d" stroke-width="6"/><polygon points="288,262 300,292 312,262" fill="#ffb84d"/><text x="318" y="290" fill="#ffb84d">WEIGHT</text></g>
+        <g id="arrThrust"><line x1="440" y1="180" x2="520" y2="180" stroke="#7dff9f" stroke-width="6"/><polygon points="512,168 542,180 512,192" fill="#7dff9f"/><text x="470" y="160" fill="#7dff9f">THRUST</text></g>
+        <g id="arrDrag"><line x1="160" y1="180" x2="80" y2="180" stroke="#ff6b8b" stroke-width="6"/><polygon points="88,168 58,180 88,192" fill="#ff6b8b"/><text x="40" y="160" fill="#ff6b8b">DRAG</text></g>
+      </svg>
+      <div class="status" id="fStatus"></div>
+    </div>
+    <div class="sliders">
+      <label>Thrust (engine power)<input type="range" id="rThrust" min="0" max="100" value="80"></label>
+      <label>Angle of attack (wing tilt)<input type="range" id="rAoa" min="0" max="25" value="6"></label>
+      <label>Weight (passengers &amp; cargo)<input type="range" id="rWeight" min="30" max="100" value="48"></label>
+      <p class="note">Lift grows with speed and wing angle, until the wing angle gets too steep and the airflow separates. That is a stall.</p>
+    </div>
+  </div>
+  <div class="cards4" id="topics"></div>
+</section>
+
+<section id="s6" class="scene" data-scene="SCENE 06 · AIRCRAFT COMPARISON">
+  <header class="sh"><p class="eyebrow">SCENE 06</p><h2>Size Them Up</h2><p>Pick any two aircraft. Photo widths are scaled by aircraft length.</p></header>
+  <div class="cmp-pick"><select id="cA"></select><span>VS</span><select id="cB"></select></div>
+  <div class="cmp-vis" id="cmpVis"></div>
+  <table class="cmp" id="cmpTbl"></table>
+</section>
+
+<section id="s7" class="scene" data-scene="SCENE 07 · FUTURE OF AVIATION">
+  <header class="sh"><p class="eyebrow">SCENE 07</p><h2>The Future Is Taking Flight</h2><p>Each idea is tagged: flying today, in testing, or still a concept.</p></header>
+  <div class="fut" id="fut"></div>
+</section>
+
+<section id="s8" class="scene end" data-scene="SCENE 08 · THE JOURNEY ENDS">
+  <div class="plane-end"><img src="images/f22.webp" alt="F-22 Raptor silhouetted against clouds" loading="lazy"></div>
+  <h2>THE SKY HAS NO<br>FINAL DESTINATION.</h2>
+  <a href="#s1" class="btn" id="again">EXPLORE AGAIN <span>↑</span></a>
+  <p class="credit">AEROVERSE · front-end showcase. Photographs from Wikimedia Commons, see <a href="#" id="crl">photo credits</a>. Facts are simplified and approximate.</p><div id="credits" hidden></div>
+</section>
+<script src="data.js"></script><script src="credits.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
