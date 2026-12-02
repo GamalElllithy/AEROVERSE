@@ -26,7 +26,7 @@ function draw(t){
 requestAnimationFrame(draw);
 /* ---------- SCROLL ---------- */
 const IMG={tl:['early','wright','rise','jet','modern','future'],air:{'Airbus A320':'a320','Boeing 737-800':'b737','Airbus A380':'a380','Boeing 747-8F':'b747f','Gulfstream G650':'g650','F-22 Raptor':'f22','Canadair CL-415':'cl415'},fut:['electric','saf','supersonic',null,'bwb','uam']};
-const src=(d,n)=>`images/${n}.webp`;
+const src=(d,n)=>`assets/images/${d}/${n}.webp`;
 const scenes=$$('.scene'),ph=$('.hero-photo'),pe=$('.plane-end');
 function onScroll(){
   const max=document.documentElement.scrollHeight-innerHeight,y=scrollY;prog=max>0?y/max:0;

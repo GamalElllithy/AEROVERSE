@@ -30,7 +30,7 @@
 <div id="progress"><i></i></div>
 
 <section id="s1" class="scene hero" data-scene="SCENE 01 · THE TAKEOFF">
-  <div class="hero-photo"><img src="images/hero.webp" alt="Airliner climbing after takeoff"></div>
+  <div class="hero-photo"><img src="assets/images/hero.webp" alt="Airliner climbing after takeoff"></div>
   <div class="hero-text">
     <p class="eyebrow">WELCOME TO AEROVERSE</p>
     <h1>THE SKY IS<br>NOT THE LIMIT.</h1>
@@ -61,7 +61,7 @@
 </section>
 
 <section id="s4" class="scene" data-scene="SCENE 04 · INTERACTIVE EXPERIENCE">
-  <header class="sh"><p class="eyebrow">SCENE 04</p><h2>Explore Every Detail</h2><p>Pick a part of the aircraft and learn what it does.</p></header>
+  <header class="sh"><p class="eyebrow">SCENE 04</p><h2>Explore Every Detail</h2><p>Tap the glowing points on the aircraft.</p></header>
   <div class="xray">
     <div class="xr-stage"><img id="xrImg" alt=""><div class="xr-label" id="xrHint"></div><div class="xr-btns" id="xrBtns"></div></div>
     <article class="xr-card" id="xrCard"></article>
@@ -82,9 +82,9 @@
       <div class="status" id="fStatus"></div>
     </div>
     <div class="sliders">
-      <label>Thrust (engine power)<input type="range" id="rThrust" min="0" max="100" value="80"></label>
-      <label>Angle of attack (wing tilt)<input type="range" id="rAoa" min="0" max="25" value="6"></label>
-      <label>Weight (passengers &amp; cargo)<input type="range" id="rWeight" min="30" max="100" value="48"></label>
+      <label>Thrust (engine power)<input type="range" id="rThrust" min="0" max="100" value="55"></label>
+      <label>Angle of attack (wing tilt)<input type="range" id="rAoa" min="0" max="25" value="5"></label>
+      <label>Weight (passengers &amp; cargo)<input type="range" id="rWeight" min="30" max="100" value="60"></label>
       <p class="note">Lift grows with speed and wing angle, until the wing angle gets too steep and the airflow separates. That is a stall.</p>
     </div>
   </div>
@@ -104,10 +104,10 @@
 </section>
 
 <section id="s8" class="scene end" data-scene="SCENE 08 · THE JOURNEY ENDS">
-  <div class="plane-end"><img src="images/f22.webp" alt="F-22 Raptor silhouetted against clouds" loading="lazy"></div>
+  <div class="plane-end"><img src="assets/images/air/f22.webp" alt="F-22 Raptor silhouetted against clouds" loading="lazy"></div>
   <h2>THE SKY HAS NO<br>FINAL DESTINATION.</h2>
   <a href="#s1" class="btn" id="again">EXPLORE AGAIN <span>↑</span></a>
-  <p class="credit">AEROVERSE · front-end showcase. Photographs from Wikimedia Commons, see <a href="#" id="crl">photo credits</a>. Facts are simplified and approximate.</p><div id="credits" hidden></div>
+  <p class="credit">AEROVERSE · front-end showcase. Photographs from Wikimedia Commons, see <a href="#" id="crl">photo credits</a>. Facts are simplified and approximate.</p><div id="credits" hidden></div><p hidden></p>
 </section>
 <script src="data.js"></script><script src="credits.js"></script>
 <script src="app.js"></script>
